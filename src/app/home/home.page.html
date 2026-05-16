@@ -15,8 +15,8 @@
 
   <div id="container">
     <ion-item>
-      <ion-input #miinput type="text" enterkeyhint="done" label="Escribe aqui" labelPlacement="floating"
-      (ionFocus) = "entrarEnInput()" (keyup.enter) = "alPulsarEnter()"> </ion-input>
+      <ion-input #miinput type="text" label="Escribe aqui" labelPlacement="floating"
+      (ionFocus) = "mostrarTeclado()" (keyup.enter) = "ocultarTeclado()"> </ion-input>
     </ion-item>
   </div>
 </ion-content>

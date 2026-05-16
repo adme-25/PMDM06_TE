@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 3000,
       launchAutoHide: true,
-      launchFadeOutDuration: 3000,
+      launchFadeOutDuration: 2000,
       backgroundColor: "#ffffffff", // Color de fondo si la imagen no cubre todo
       androidSplashResourceName: "splash", // Nombre del archivo generado
       iosSplashResourceName: "Default"

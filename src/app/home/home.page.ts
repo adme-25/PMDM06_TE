@@ -14,32 +14,28 @@ export class HomePage {
 
   constructor() {}
 
-   async entrarEnInput(){
+ // Método para la obtención del input nativo
+  async getNativeInput(): Promise<HTMLInputElement> {
+    return await this.inputComponent.getInputElement();
+  }
+
+  async mostrarTeclado() {
     try {
-      // 1. Obtiene el elemento HTML nativo input (<input>) oculto dentro de <ion-input>
-      const inputNativo = await this.inputComponent.getInputElement();
-      
-      // 2. Asegura el foco en el elemento interno
-      inputNativo.focus();
-      
-      // 3. Llama explícitamente a Capacitor para desplegar el teclado nativo
+      const input = await this.getNativeInput();
+      input.focus();
       await Keyboard.show();
     } catch (error) {
       console.error('Error al abrir el teclado:', error);
     }
   }
 
-  async alPulsarEnter(){
-        try {
-      // 1. Oculta el teclado en pantalla inmediatamente
+  async ocultarTeclado() {
+    try {
       await Keyboard.hide();
-
-      // 2. Remueve el foco (cursor) del input nativo
-      const inputNativo = await this.inputComponent.getInputElement();
-      inputNativo.blur();
+      const input = await this.getNativeInput();
+      input.blur();
     } catch (error) {
       console.error('Error al ocultar el teclado:', error);
     }
   }
-
 }
